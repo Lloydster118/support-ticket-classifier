@@ -1,0 +1,16 @@
+# Data
+data/*.csv
+
+# Trained models
+models/distilbert-tickets/
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

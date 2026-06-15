@@ -1,0 +1,10 @@
+pandas
+scikit-learn
+joblib
+matplotlib
+streamlit
+# Optional — only needed for the DistilBERT model:
+transformers
+datasets
+torch
+accelerate
