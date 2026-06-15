@@ -1,0 +1,13 @@
+{
+  "baseline_tfidf_logreg": {
+    "accuracy": 0.9508,
+    "macro_f1": 0.9516
+  },
+  "distilbert": {
+    "accuracy": 0.9563,
+    "macro_f1": 0.955,
+    "epochs": 1,
+    "train_rows": 1600
+  },
+  "note": "DistilBERT edges out the baseline by under 1 point. On this dataset the simple, fast model is effectively as good and far cheaper to run."
+}
