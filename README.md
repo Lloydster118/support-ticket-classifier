@@ -34,12 +34,14 @@ python src/make_dataset.py --n 6000 --out data/tickets.csv
 ```bash
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # full deps incl. transformer + notebook
 
 python src/make_dataset.py                 # build data/tickets.csv
 python src/train_baseline.py               # train + save the baseline
 python src/train_transformer.py --epochs 2 # optional: fine-tune DistilBERT
 ```
+
+(`requirements.txt` holds just the lighter set the deployed demo needs.)
 
 Predict on a single message:
 
