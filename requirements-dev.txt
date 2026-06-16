@@ -1,0 +1,13 @@
+# Full development dependencies (training + transformer + notebook).
+# The deployed Streamlit demo only needs the lighter set in requirements.txt.
+pandas
+scikit-learn
+joblib
+matplotlib
+streamlit
+jupytext
+nbconvert
+transformers
+datasets
+torch
+accelerate

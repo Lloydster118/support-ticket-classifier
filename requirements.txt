@@ -1,10 +1,6 @@
-pandas
-scikit-learn
-joblib
-matplotlib
+# Dependencies for the deployed demo and the baseline model.
+# For the full pipeline incl. DistilBERT training, see requirements-dev.txt.
 streamlit
-# Optional — only needed for the DistilBERT model:
-transformers
-datasets
-torch
-accelerate
+scikit-learn
+pandas
+joblib
