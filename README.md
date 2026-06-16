@@ -79,6 +79,18 @@ most influential words per category, and the DistilBERT comparison.
 └── requirements.txt
 ```
 
+## Known limitations & design choices
+
+The model classifies the **words in the message, not the user's underlying intent** — so wording matters more than what the sender meant. A couple of consequences worth being explicit about:
+
+- **The categories deliberately overlap.** `make_dataset.py` mixes in ambiguous wording, frustrated tone and a little label noise on purpose, because real support inboxes aren't cleanly separable. A message like *"the app crashed during checkout and now my order is stuck"* is genuinely borderline between **Technical** and **Shipping** — and the model will pick whichever language dominates. That's expected behaviour, not a bug.
+- **Technical-sounding text routes to Technical regardless of topic.** If a message is phrased with technical vocabulary ("error", "crash", "white screen", "button does nothing"), it tends to land in **Technical** even when the real-world issue is, say, shipping. The fix isn't to chase 100% accuracy — it's to surface uncertainty.
+- **Why it's ~96%, not 100%.** The deliberate overlap is exactly why perfect accuracy would be a red flag (it would mean the synthetic task was trivially separable and unrealistic). The model is meant to be a fast first-pass router, not the final word.
+
+**How this would be handled in production:** the app already returns **per-class confidence**, so a borderline ticket shows a low top-class score. The natural next step is a **confidence threshold with human-in-the-loop** — auto-route high-confidence tickets, and flag low-confidence or near-tied ones for a human to triage. That keeps the speed benefit on the easy majority while protecting the ambiguous minority.
+
+To see clean classification, try messages with distinct vocabulary, e.g. *"My parcel still hasn't arrived after 9 days"* (Shipping) or *"I was charged £19.99 twice, please refund one"* (Billing).
+
 ## Notes
 
 The trained DistilBERT weights aren't committed (they're large) — rerun
